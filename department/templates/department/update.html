@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Department{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Update Department</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.department_name }}
+                {{ form.location }}
+                <button type="submit" class="btn btn-success">Update</button>
+                <a href="{% url 'list' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

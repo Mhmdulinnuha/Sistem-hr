@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Edit Item{% endblock %}
+{% block content %}
+<div class="card">
+<div class="card-header"><h5>Edit Data</h5></div>
+<div class="card-body">
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<div class="mb-3">
+<label class="form-label">Nama</label>
+{{ form.name|as_widget(attrs={'class':'form-control'}) }}
+</div>
+<div class="mb-3">
+<label class="form-label">Deskripsi</label>
+{{ form.description|as_widget(attrs={'class':'form-control'}) }}
+</div>
+<div class="mb-3">
+<label class="form-label">Gambar</label>
+{{ form.image|as_widget(attrs={'class':'form-control'}) }}
+{% if form.instance.image %}
+<img src="{{ form.instance.image.url }}" alt="" style="max-width:150px;margin-top:10px;">
+{% endif %}
+</div>
+<button type="submit" class="btn btn-success">Perbarui</button>
+<a href="{% url 'list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+</div>
+</div>
+{% endblock %}
